@@ -251,6 +251,45 @@ export default function Planning2026Page() {
     setCollapsedGoalsInGoalView(newSet);
   };
 
+  const exportData = () => {
+    const data = { categories, goals, tasks };
+    const dataStr = JSON.stringify(data, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+    
+    const exportFileDefaultName = `2026-planning-backup-${new Date().toISOString().split('T')[0]}.json`;
+    
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.click();
+  };
+
+  const importData = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const importedData = JSON.parse(e.target?.result as string);
+        if (importedData.categories && importedData.goals && importedData.tasks) {
+          setCategories(importedData.categories);
+          setGoals(importedData.goals);
+          setTasks(importedData.tasks);
+          setTimeout(saveAllData, 0);
+        } else {
+          alert('Invalid backup file format');
+        }
+      } catch (error) {
+        alert('Error reading backup file');
+      }
+    };
+    reader.readAsText(file);
+    
+    // Reset input so same file can be selected again
+    event.target.value = '';
+  };
+
   const renderCategoryView = () => (
     <div className="mt-6 sm:mt-8 space-y-6 sm:space-y-8">
       {/* Add Category */}
@@ -1219,12 +1258,21 @@ export default function Planning2026Page() {
                 Set yearly goals and map monthly tasks to them.
               </p>
             </div>
-            <a 
-              href="/" 
-              className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm hover:border-neutral-300 hover:shadow-md transition-all"
-            >
-              ← Back to hub
-            </a>
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+              <button
+                onClick={exportData}
+                className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-medium text-green-700 shadow-sm hover:bg-green-100 hover:border-green-300 transition-all"
+                title="Download backup of your planning data"
+              >
+                💾 Export Backup
+              </button>
+              <a 
+                href="/" 
+                className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm hover:border-neutral-300 hover:shadow-md transition-all"
+              >
+                ← Back to hub
+              </a>
+            </div>
           </div>
 
           {/* View Toggle */}
