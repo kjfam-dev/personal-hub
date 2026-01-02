@@ -252,12 +252,12 @@ export default function Planning2026Page() {
   };
 
   const renderCategoryView = () => (
-    <div className="mt-8 space-y-8">
+    <div className="mt-6 sm:mt-8 space-y-6 sm:space-y-8">
       {/* Add Category */}
       {!showAddCategory ? (
         <button
           onClick={() => setShowAddCategory(true)}
-          className="group flex items-center gap-3 rounded-xl border-2 border-dashed border-neutral-300 bg-white px-6 py-4 text-sm font-medium text-neutral-600 shadow-sm hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200"
+          className="group flex items-center gap-3 rounded-xl border-2 border-dashed border-neutral-300 bg-white px-4 sm:px-6 py-4 sm:py-4 text-sm font-medium text-neutral-600 shadow-sm hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 min-h-[48px] touch-manipulation"
         >
           <div className="rounded-full bg-blue-100 p-1.5 group-hover:bg-blue-200 transition-colors">
             <svg className="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -267,8 +267,8 @@ export default function Planning2026Page() {
           Add Category
         </button>
       ) : (
-        <div className="rounded-xl bg-white p-6 shadow-lg ring-1 ring-black/5">
-          <div className="flex gap-3">
+        <div className="rounded-xl bg-white p-4 sm:p-6 shadow-lg ring-1 ring-black/5">
+          <div className="flex flex-col sm:flex-row gap-3">
             <input
               type="text"
               value={newCategoryName}
@@ -287,7 +287,7 @@ export default function Planning2026Page() {
             />
             <button
               onClick={addCategory}
-              className="rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-medium text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
+              className="rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 px-4 sm:px-6 py-3 text-sm font-medium text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 min-h-[44px] touch-manipulation"
             >
               Add
             </button>
@@ -297,19 +297,19 @@ export default function Planning2026Page() {
                 setNewCategoryName('');
                 setNewCategoryColor('#3b82f6');
               }}
-              className="rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-600 hover:bg-neutral-50 transition-colors"
+              className="rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-600 hover:bg-neutral-50 transition-colors min-h-[44px] touch-manipulation"
             >
               Cancel
             </button>
           </div>
-          <div className="mt-4 flex items-center gap-3">
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
             <span className="text-sm font-medium text-neutral-700">Choose color:</span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {DEFAULT_COLORS.map((color) => (
                 <button
                   key={color}
                   onClick={() => setNewCategoryColor(color)}
-                  className={`h-8 w-8 rounded-full border-2 transition-all duration-200 hover:scale-110 ${
+                  className={`h-9 w-9 sm:h-8 sm:w-8 rounded-full border-2 transition-all duration-200 hover:scale-110 touch-manipulation ${
                     newCategoryColor === color
                       ? 'scale-110 border-white ring-2 ring-offset-2 ring-blue-500 shadow-lg'
                       : 'border-neutral-200 hover:border-white hover:shadow-md'
@@ -331,7 +331,7 @@ export default function Planning2026Page() {
         return (
           <div 
             key={category.id} 
-            className="group rounded-xl bg-white p-6 shadow-lg ring-1 ring-black/5 hover:shadow-xl transition-all duration-300"
+            className="group rounded-xl bg-white p-4 sm:p-6 shadow-lg ring-1 ring-black/5 hover:shadow-xl transition-all duration-300"
             style={{ borderLeftColor: category.color, borderLeftWidth: '4px' }}
           >
             <div className="mb-4 flex items-center gap-2">
@@ -559,18 +559,18 @@ export default function Planning2026Page() {
                                 <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
                                 <span className="text-xs font-medium text-blue-700">New Task</span>
                               </div>
-                              <div className="flex gap-2 mb-2">
+                              <div className="flex flex-col sm:flex-row gap-2 mb-2">
                                 <input
                                   type="text"
                                   value={newTaskTitle}
                                   onChange={(e) => setNewTaskTitle(e.target.value)}
                                   placeholder="What needs to be done?"
-                                  className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                  className="flex-1 rounded-lg border border-neutral-200 px-3 py-3 text-sm placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                                 <select
                                   value={newTaskMonth}
                                   onChange={(e) => setNewTaskMonth(Number(e.target.value))}
-                                  className="rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                  className="sm:min-w-[100px] rounded-lg border border-neutral-200 px-3 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 >
                                   {MONTH_NAMES.map((name, idx) => (
                                     <option key={idx} value={idx + 1}>
@@ -704,20 +704,20 @@ export default function Planning2026Page() {
     const monthColumns = Array.from({ length: 12 }, (_, i) => i + 1);
     
     return (
-      <div className="mt-8">
-        <div className="overflow-x-auto">
-          <div className="inline-flex min-w-full gap-4">
+      <div className="mt-6 sm:mt-8">
+        <div className="overflow-x-auto pb-4">
+          <div className="inline-flex min-w-full gap-3 sm:gap-4">
             {monthColumns.map((month) => {
               const monthTasks = getTasksForMonth(month);
               const stats = getMonthStats(month);
               const progress = stats.total > 0 ? (stats.completed / stats.total) * 100 : 0;
               
               return (
-                <div key={month} className="flex min-w-[280px] flex-col">
+                <div key={month} className="flex min-w-[250px] sm:min-w-[280px] flex-col">
                   {/* Month Header */}
-                  <div className="mb-4 rounded-xl bg-gradient-to-br from-white to-blue-50 p-4 shadow-md ring-1 ring-blue-100">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h3 className="text-lg font-bold text-neutral-800">{MONTH_NAMES[month - 1]}</h3>
+                  <div className="mb-3 sm:mb-4 rounded-xl bg-gradient-to-br from-white to-blue-50 p-3 sm:p-4 shadow-md ring-1 ring-blue-100">
+                    <div className="mb-2 sm:mb-3 flex items-center justify-between">
+                      <h3 className="text-base sm:text-lg font-bold text-neutral-800">{MONTH_NAMES[month - 1]}</h3>
                       <span className="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700">
                         {stats.completed}/{stats.total}
                       </span>
@@ -1206,16 +1206,16 @@ export default function Planning2026Page() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-8">
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl">
         {/* Header Section */}
-        <div className="mb-8 rounded-2xl bg-white p-8 shadow-lg ring-1 ring-black/5">
-          <div className="flex items-start justify-between">
+        <div className="mb-6 sm:mb-8 rounded-2xl bg-white p-4 sm:p-6 lg:p-8 shadow-lg ring-1 ring-black/5">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 2026 Planning
               </h1>
-              <p className="mt-3 text-lg text-neutral-600">
+              <p className="mt-2 sm:mt-3 text-base sm:text-lg text-neutral-600">
                 Set yearly goals and map monthly tasks to them.
               </p>
             </div>
@@ -1228,36 +1228,39 @@ export default function Planning2026Page() {
           </div>
 
           {/* View Toggle */}
-          <div className="mt-8 flex gap-1 rounded-xl bg-neutral-100 p-1">
+          <div className="mt-6 sm:mt-8 flex gap-1 rounded-xl bg-neutral-100 p-1">
             <button
               onClick={() => setViewMode('category')}
-              className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-all ${
+              className={`flex-1 rounded-lg px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm font-medium transition-all ${
                 viewMode === 'category'
                   ? 'bg-white text-neutral-900 shadow-sm'
                   : 'text-neutral-600 hover:text-neutral-900'
               }`}
             >
-              📋 Category View
+              <span className="hidden sm:inline">📋 Category View</span>
+              <span className="sm:hidden">📋 Categories</span>
             </button>
             <button
               onClick={() => setViewMode('kanban')}
-              className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-all ${
+              className={`flex-1 rounded-lg px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm font-medium transition-all ${
                 viewMode === 'kanban'
                   ? 'bg-white text-neutral-900 shadow-sm'
                   : 'text-neutral-600 hover:text-neutral-900'
               }`}
             >
-              📊 Kanban View
+              <span className="hidden sm:inline">📊 Kanban View</span>
+              <span className="sm:hidden">📊 Kanban</span>
             </button>
             <button
               onClick={() => setViewMode('goal')}
-              className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-all ${
+              className={`flex-1 rounded-lg px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm font-medium transition-all ${
                 viewMode === 'goal'
                   ? 'bg-white text-neutral-900 shadow-sm'
                   : 'text-neutral-600 hover:text-neutral-900'
               }`}
             >
-              🎯 Goal View
+              <span className="hidden sm:inline">🎯 Goal View</span>
+              <span className="sm:hidden">🎯 Goals</span>
             </button>
           </div>
         </div>
