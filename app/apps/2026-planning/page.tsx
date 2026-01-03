@@ -321,7 +321,7 @@ export default function Planning2026Page() {
                 }
               }}
               placeholder="Enter category name..."
-              className="flex-1 rounded-lg border border-neutral-200 px-4 py-3 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+              className="flex-1 rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
               autoFocus
             />
             <button
@@ -401,7 +401,7 @@ export default function Planning2026Page() {
                           setEditingCategoryColor('');
                         }
                       }}
-                      className="flex-1 rounded border px-3 py-1 text-lg font-semibold"
+                      className="flex-1 rounded border px-3 py-1 text-lg font-semibold text-neutral-900"
                       autoFocus
                     />
                     <button
@@ -504,7 +504,7 @@ export default function Planning2026Page() {
                           }
                         }}
                         placeholder="Enter goal title..."
-                        className="flex-1 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm placeholder:text-neutral-600 focus:border-green-500 focus:ring-2 focus:ring-green-100 outline-none transition-all"
+                        className="flex-1 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-600 focus:border-green-500 focus:ring-2 focus:ring-green-100 outline-none transition-all"
                         autoFocus
                       />
                       <button
@@ -568,13 +568,13 @@ export default function Planning2026Page() {
                                 setEditingGoalId(null);
                               }
                             }}
-                            className="flex-1 rounded border px-2 py-1"
+                            className="flex-1 rounded border px-2 py-1 text-neutral-900"
                             autoFocus
                           />
                         ) : (
                           <>
                             <h3
-                              className="flex-1 cursor-pointer font-medium"
+                              className="flex-1 cursor-pointer font-medium text-neutral-800 hover:text-neutral-600"
                               onClick={() => setEditingGoalId(goal.id)}
                             >
                               {goal.title}
@@ -604,12 +604,12 @@ export default function Planning2026Page() {
                                   value={newTaskTitle}
                                   onChange={(e) => setNewTaskTitle(e.target.value)}
                                   placeholder="What needs to be done?"
-                                  className="flex-1 rounded-lg border border-neutral-200 px-3 py-3 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                  className="flex-1 rounded-lg border border-neutral-200 px-3 py-3 text-sm text-neutral-900 placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                                 <select
                                   value={newTaskMonth}
                                   onChange={(e) => setNewTaskMonth(Number(e.target.value))}
-                                  className="sm:min-w-[100px] rounded-lg border border-neutral-200 px-3 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                  className="sm:min-w-[100px] rounded-lg border border-neutral-200 px-3 py-3 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 >
                                   {MONTH_NAMES.map((name, idx) => (
                                     <option key={idx} value={idx + 1}>
@@ -680,13 +680,13 @@ export default function Planning2026Page() {
                                               setEditingTaskId(null);
                                             }
                                           }}
-                                          className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                          className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                           autoFocus
                                         />
                                         <select
                                           defaultValue={task.month}
                                           onBlur={(e) => updateTask(task.id, { month: Number(e.target.value) })}
-                                          className="rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                          className="rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                         >
                                           {MONTH_NAMES.map((name, idx) => (
                                             <option key={idx} value={idx + 1}>
@@ -790,7 +790,7 @@ export default function Planning2026Page() {
                         value={newTaskTitle}
                         onChange={(e) => setNewTaskTitle(e.target.value)}
                         placeholder="What needs to be done?"
-                        className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                        className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         autoFocus
                       />
                       <select
@@ -799,7 +799,7 @@ export default function Planning2026Page() {
                           setNewTaskCategoryId(e.target.value);
                           setNewTaskGoalId('');
                         }}
-                        className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                        className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                       >
                         <option value="">🏷️ Select category</option>
                         {categories.map((cat) => (
@@ -812,7 +812,7 @@ export default function Planning2026Page() {
                         <select
                           value={newTaskGoalId}
                           onChange={(e) => setNewTaskGoalId(e.target.value)}
-                          className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                          className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         >
                           <option value="">🎯 Select goal</option>
                           {goals
@@ -886,7 +886,7 @@ export default function Planning2026Page() {
                                     setEditingTaskId(null);
                                   }
                                 }}
-                                className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 autoFocus
                               />
                             ) : (
@@ -1032,7 +1032,7 @@ export default function Planning2026Page() {
                             setEditingGoalId(null);
                           }
                         }}
-                        className="flex-1 rounded-lg border border-neutral-200 px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                        className="flex-1 rounded-lg border border-neutral-200 px-3 py-1.5 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         autoFocus
                       />
                     ) : (
@@ -1107,12 +1107,12 @@ export default function Planning2026Page() {
                               value={newTaskTitle}
                               onChange={(e) => setNewTaskTitle(e.target.value)}
                               placeholder="What needs to be done?"
-                              className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                              className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             />
                             <select
                               value={newTaskMonth}
                               onChange={(e) => setNewTaskMonth(Number(e.target.value))}
-                              className="rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                              className="rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             >
                               {MONTH_NAMES.map((name, idx) => (
                                 <option key={idx} value={idx + 1}>
@@ -1186,13 +1186,13 @@ export default function Planning2026Page() {
                                             setEditingTaskId(null);
                                           }
                                         }}
-                                        className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                        className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                         autoFocus
                                       />
                                       <select
                                         defaultValue={task.month}
                                         onBlur={(e) => updateTask(task.id, { month: Number(e.target.value) })}
-                                        className="rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                        className="rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                       >
                                         {MONTH_NAMES.map((name, idx) => (
                                           <option key={idx} value={idx + 1}>
