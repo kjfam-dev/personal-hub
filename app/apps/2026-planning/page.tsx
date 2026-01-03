@@ -296,7 +296,7 @@ export default function Planning2026Page() {
       {!showAddCategory ? (
         <button
           onClick={() => setShowAddCategory(true)}
-          className="group flex items-center gap-3 rounded-xl border-2 border-dashed border-neutral-300 bg-white px-4 sm:px-6 py-4 sm:py-4 text-sm font-medium text-neutral-600 shadow-sm hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 min-h-[48px] touch-manipulation"
+          className="group flex items-center gap-3 rounded-xl border-2 border-dashed border-neutral-300 bg-white px-4 sm:px-6 py-4 sm:py-4 text-sm font-medium text-neutral-700 shadow-sm hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 min-h-[48px] touch-manipulation"
         >
           <div className="rounded-full bg-blue-100 p-1.5 group-hover:bg-blue-200 transition-colors">
             <svg className="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -321,7 +321,7 @@ export default function Planning2026Page() {
                 }
               }}
               placeholder="Enter category name..."
-              className="flex-1 rounded-lg border border-neutral-200 px-4 py-3 text-sm placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+              className="flex-1 rounded-lg border border-neutral-200 px-4 py-3 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
               autoFocus
             />
             <button
@@ -336,7 +336,7 @@ export default function Planning2026Page() {
                 setNewCategoryName('');
                 setNewCategoryColor('#3b82f6');
               }}
-              className="rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-600 hover:bg-neutral-50 transition-colors min-h-[44px] touch-manipulation"
+              className="rounded-lg border border-neutral-200 px-4 py-3 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors min-h-[44px] touch-manipulation"
             >
               Cancel
             </button>
@@ -376,7 +376,7 @@ export default function Planning2026Page() {
             <div className="mb-4 flex items-center gap-2">
               <button
                 onClick={() => toggleCategory(category.id)}
-                className="text-neutral-500 hover:text-neutral-700"
+                className="text-neutral-600 hover:text-neutral-700"
               >
                 {isCollapsed ? '▶' : '▼'}
               </button>
@@ -420,13 +420,13 @@ export default function Planning2026Page() {
                         setEditingCategoryId(null);
                         setEditingCategoryColor('');
                       }}
-                      className="text-sm text-neutral-600 hover:text-neutral-900"
+                      className="text-sm text-neutral-700 hover:text-neutral-900"
                     >
                       Cancel
                     </button>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-neutral-600">Color:</span>
+                    <span className="text-xs text-neutral-700">Color:</span>
                     <div className="flex gap-1">
                       {DEFAULT_COLORS.map((color) => (
                         <button
@@ -460,7 +460,7 @@ export default function Planning2026Page() {
                       title={`Color: ${category.color}`}
                     />
                     <h2
-                      className="cursor-pointer text-xl font-bold text-neutral-800 hover:text-neutral-600 transition-colors"
+                      className="cursor-pointer text-xl font-bold text-neutral-800 hover:text-neutral-700 transition-colors"
                       onClick={() => {
                         setEditingCategoryId(category.id);
                         setEditingCategoryColor(category.color);
@@ -504,7 +504,7 @@ export default function Planning2026Page() {
                           }
                         }}
                         placeholder="Enter goal title..."
-                        className="flex-1 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm placeholder:text-neutral-400 focus:border-green-500 focus:ring-2 focus:ring-green-100 outline-none transition-all"
+                        className="flex-1 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm placeholder:text-neutral-600 focus:border-green-500 focus:ring-2 focus:ring-green-100 outline-none transition-all"
                         autoFocus
                       />
                       <button
@@ -521,7 +521,7 @@ export default function Planning2026Page() {
                           setShowAddGoal(null);
                           setNewGoalTitle('');
                         }}
-                        className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm text-neutral-600 hover:bg-neutral-50 transition-colors"
+                        className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors"
                       >
                         Cancel
                       </button>
@@ -530,7 +530,7 @@ export default function Planning2026Page() {
                 ) : (
                   <button
                     onClick={() => setShowAddGoal(category.id)}
-                    className="mb-6 flex items-center gap-2 rounded-lg border border-dashed border-neutral-300 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-600 hover:border-green-400 hover:bg-green-50 hover:text-green-700 transition-all duration-200"
+                    className="mb-6 flex items-center gap-2 rounded-lg border border-dashed border-neutral-300 bg-neutral-50 px-4 py-3 text-sm font-medium text-neutral-700 hover:border-green-400 hover:bg-green-50 hover:text-green-700 transition-all duration-200"
                   >
                     <div className="rounded-full bg-green-100 p-1">
                       <svg className="h-3 w-3 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -551,7 +551,7 @@ export default function Planning2026Page() {
                       <div className="mb-2 flex items-center gap-2">
                         <button
                           onClick={() => toggleGoal(goal.id)}
-                          className="text-neutral-500 hover:text-neutral-700 text-xs"
+                          className="text-neutral-600 hover:text-neutral-700 text-xs"
                         >
                           {isGoalCollapsed ? '▶' : '▼'}
                         </button>
@@ -604,7 +604,7 @@ export default function Planning2026Page() {
                                   value={newTaskTitle}
                                   onChange={(e) => setNewTaskTitle(e.target.value)}
                                   placeholder="What needs to be done?"
-                                  className="flex-1 rounded-lg border border-neutral-200 px-3 py-3 text-sm placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                                  className="flex-1 rounded-lg border border-neutral-200 px-3 py-3 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                                 />
                                 <select
                                   value={newTaskMonth}
@@ -633,7 +633,7 @@ export default function Planning2026Page() {
                                     setShowAddTask(null);
                                     setNewTaskTitle('');
                                   }}
-                                  className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs text-neutral-600 hover:bg-neutral-50 transition-colors"
+                                  className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs text-neutral-700 hover:bg-neutral-50 transition-colors"
                                 >
                                   Cancel
                                 </button>
@@ -642,7 +642,7 @@ export default function Planning2026Page() {
                           ) : (
                             <button
                               onClick={() => setShowAddTask(goal.id)}
-                              className="mb-3 flex items-center gap-2 rounded-lg border border-dashed border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-medium text-neutral-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200"
+                              className="mb-3 flex items-center gap-2 rounded-lg border border-dashed border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-medium text-neutral-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200"
                             >
                               <div className="rounded-full bg-blue-100 p-0.5">
                                 <svg className="h-2.5 w-2.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -701,8 +701,8 @@ export default function Planning2026Page() {
                                           <span
                                             className={`block cursor-pointer text-sm font-medium transition-colors ${
                                               task.completed 
-                                                ? 'text-neutral-400 line-through' 
-                                                : 'text-neutral-800 hover:text-neutral-600'
+                                                ? 'text-neutral-500 line-through' 
+                                                : 'text-neutral-800 hover:text-neutral-700'
                                             }`}
                                             onClick={() => setEditingTaskId(task.id)}
                                           >
@@ -790,7 +790,7 @@ export default function Planning2026Page() {
                         value={newTaskTitle}
                         onChange={(e) => setNewTaskTitle(e.target.value)}
                         placeholder="What needs to be done?"
-                        className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                        className="mb-3 w-full rounded-lg border border-neutral-200 px-4 py-3 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                         autoFocus
                       />
                       <select
@@ -842,7 +842,7 @@ export default function Planning2026Page() {
                             setNewTaskCategoryId('');
                             setNewTaskGoalId('');
                           }}
-                          className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm text-neutral-600 hover:bg-neutral-50 transition-colors"
+                          className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors"
                         >
                           Cancel
                         </button>
@@ -894,15 +894,15 @@ export default function Planning2026Page() {
                                 <span
                                   className={`block cursor-pointer text-sm font-medium transition-colors ${
                                     task.completed 
-                                      ? 'text-neutral-400 line-through' 
-                                      : 'text-neutral-800 hover:text-neutral-600'
+                                      ? 'text-neutral-500 line-through' 
+                                      : 'text-neutral-800 hover:text-neutral-700'
                                   }`}
                                   onClick={() => setEditingTaskId(task.id)}
                                 >
                                   {task.title}
                                 </span>
                                 {goal && (
-                                  <div className="mt-1 text-xs text-neutral-500 font-medium">
+                                  <div className="mt-1 text-xs text-neutral-600 font-medium">
                                     📋 {goal.title}
                                   </div>
                                 )}
@@ -957,7 +957,7 @@ export default function Planning2026Page() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
                   selectedCategoryFilter === null
                     ? 'bg-blue-100 text-blue-700 shadow-sm'
-                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                    : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
                 }`}
               >
                 All
@@ -969,7 +969,7 @@ export default function Planning2026Page() {
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
                     selectedCategoryFilter === category.id
                       ? 'shadow-sm'
-                      : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                      : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
                   }`}
                   style={{
                     backgroundColor: selectedCategoryFilter === category.id ? `${category.color}20` : undefined,
@@ -991,7 +991,7 @@ export default function Planning2026Page() {
         <div className="space-y-2">
           {filteredGoals.length === 0 ? (
             <div className="rounded-xl bg-white p-8 text-center shadow-md ring-1 ring-black/5">
-              <p className="text-neutral-500">
+              <p className="text-neutral-600">
                 {selectedCategoryFilter ? 'No goals in this category' : 'No goals yet. Add a goal in Category View.'}
               </p>
             </div>
@@ -1014,7 +1014,7 @@ export default function Planning2026Page() {
                   <div className="flex items-center gap-3 p-4">
                     <button
                       onClick={() => toggleGoalInGoalView(goal.id)}
-                      className="text-neutral-400 hover:text-neutral-600 transition-colors"
+                      className="text-neutral-500 hover:text-neutral-700 transition-colors"
                     >
                       {isCollapsed ? '▶' : '▼'}
                     </button>
@@ -1039,7 +1039,7 @@ export default function Planning2026Page() {
                       <>
                         <div className="flex-1 min-w-0">
                           <h3
-                            className="text-sm font-semibold text-neutral-800 cursor-pointer hover:text-neutral-600 transition-colors"
+                            className="text-sm font-semibold text-neutral-800 cursor-pointer hover:text-neutral-700 transition-colors"
                             onClick={() => setEditingGoalId(goal.id)}
                           >
                             {goal.title}
@@ -1075,7 +1075,7 @@ export default function Planning2026Page() {
                                 }}
                               />
                             </div>
-                            <span className="text-xs font-medium text-neutral-600 min-w-[2.5rem] text-right">
+                            <span className="text-xs font-medium text-neutral-700 min-w-[2.5rem] text-right">
                               {stats.completed}/{stats.total}
                             </span>
                           </div>
@@ -1107,7 +1107,7 @@ export default function Planning2026Page() {
                               value={newTaskTitle}
                               onChange={(e) => setNewTaskTitle(e.target.value)}
                               placeholder="What needs to be done?"
-                              className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm placeholder:text-neutral-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                              className="flex-1 rounded-lg border border-neutral-200 px-3 py-2 text-sm placeholder:text-neutral-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
                             />
                             <select
                               value={newTaskMonth}
@@ -1136,7 +1136,7 @@ export default function Planning2026Page() {
                                 setShowAddTask(null);
                                 setNewTaskTitle('');
                               }}
-                              className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs text-neutral-600 hover:bg-neutral-50 transition-colors"
+                              className="rounded-lg border border-neutral-200 px-3 py-1.5 text-xs text-neutral-700 hover:bg-neutral-50 transition-colors"
                             >
                               Cancel
                             </button>
@@ -1145,7 +1145,7 @@ export default function Planning2026Page() {
                       ) : (
                         <button
                           onClick={() => setShowAddTask(goal.id)}
-                          className="mb-3 flex items-center gap-2 rounded-lg border border-dashed border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-medium text-neutral-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200"
+                          className="mb-3 flex items-center gap-2 rounded-lg border border-dashed border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-medium text-neutral-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200"
                         >
                           <div className="rounded-full bg-blue-100 p-0.5">
                             <svg className="h-2.5 w-2.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1159,7 +1159,7 @@ export default function Planning2026Page() {
                       {/* Tasks List */}
                       <div className="space-y-2">
                         {goalTasks.length === 0 ? (
-                          <p className="text-xs text-neutral-400 text-center py-2">No tasks yet</p>
+                          <p className="text-xs text-neutral-500 text-center py-2">No tasks yet</p>
                         ) : (
                           goalTasks
                             .sort((a, b) => a.month - b.month)
@@ -1207,8 +1207,8 @@ export default function Planning2026Page() {
                                         <span
                                           className={`block cursor-pointer text-sm font-medium transition-colors ${
                                             task.completed 
-                                              ? 'text-neutral-400 line-through' 
-                                              : 'text-neutral-800 hover:text-neutral-600'
+                                              ? 'text-neutral-500 line-through' 
+                                              : 'text-neutral-800 hover:text-neutral-700'
                                           }`}
                                           onClick={() => setEditingTaskId(task.id)}
                                         >
@@ -1254,7 +1254,7 @@ export default function Planning2026Page() {
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 2026 Planning
               </h1>
-              <p className="mt-2 sm:mt-3 text-base sm:text-lg text-neutral-600">
+              <p className="mt-2 sm:mt-3 text-base sm:text-lg text-neutral-700">
                 Set yearly goals and map monthly tasks to them.
               </p>
             </div>
@@ -1268,7 +1268,7 @@ export default function Planning2026Page() {
               </button>
               <a 
                 href="/" 
-                className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm hover:border-neutral-300 hover:shadow-md transition-all"
+                className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-700 shadow-sm hover:border-neutral-300 hover:shadow-md transition-all"
               >
                 ← Back to hub
               </a>
@@ -1282,7 +1282,7 @@ export default function Planning2026Page() {
               className={`flex-1 rounded-lg px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm font-medium transition-all ${
                 viewMode === 'category'
                   ? 'bg-white text-neutral-900 shadow-sm'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
               <span className="hidden sm:inline">📋 Category View</span>
@@ -1293,7 +1293,7 @@ export default function Planning2026Page() {
               className={`flex-1 rounded-lg px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm font-medium transition-all ${
                 viewMode === 'kanban'
                   ? 'bg-white text-neutral-900 shadow-sm'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
               <span className="hidden sm:inline">📊 Kanban View</span>
@@ -1304,7 +1304,7 @@ export default function Planning2026Page() {
               className={`flex-1 rounded-lg px-2 sm:px-4 py-3 sm:py-2.5 text-xs sm:text-sm font-medium transition-all ${
                 viewMode === 'goal'
                   ? 'bg-white text-neutral-900 shadow-sm'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
               <span className="hidden sm:inline">🎯 Goal View</span>
